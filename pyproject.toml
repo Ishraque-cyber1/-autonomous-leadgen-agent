@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "leadgen"
+version = "0.1.0"
+description = "Autonomous B2B lead generation agent"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+dependencies = [
+    "pydantic>=2.6,<3",
+    "pydantic[email]>=2.6,<3",
+    "python-dotenv>=1.0",
+    "pyyaml>=6.0",
+    "httpx>=0.27",
+    "aiohttp>=3.9",
+    "tenacity>=8.2",
+    "loguru>=0.7",
+    "typer>=0.12",
+    "anthropic>=0.39",
+    "gspread>=6.0",
+    "google-auth>=2.29",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "vcrpy>=6.0",
+    "pytest-vcr>=1.0",
+    "ruff>=0.4",
+    "mypy>=1.10",
+]
+
+[project.scripts]
+leadgen = "leadgen.cli:app"
+
+[tool.setuptools.packages.find]
+include = ["leadgen*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]

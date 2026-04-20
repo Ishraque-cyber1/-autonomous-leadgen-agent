@@ -1,0 +1,82 @@
+# Autonomous Lead Generation Agent — default config.
+# API keys are read from .env; everything else lives here.
+
+icp:
+  name: "kubernetes-saas-engineering-leaders"
+  description: >
+    Series A–C B2B SaaS companies, 50–500 employees, headquartered in the US
+    or EU, where engineering teams run production workloads on Kubernetes.
+    We sell a platform engineering tool, so the buyer is a VP/Director of
+    Engineering or Head of Platform.
+  employee_count_min: 50
+  employee_count_max: 500
+  funding_stages: [series_a, series_b, series_c]
+  regions: [US, EU]
+  industries: ["software", "saas", "internet"]
+  tech_stack_any: ["kubernetes", "k8s", "helm", "terraform"]
+  tech_stack_all: []
+  github_signals:
+    - "topic:kubernetes stars:>100"
+    - "topic:platform-engineering"
+  target_titles:
+    - "VP Engineering"
+    - "VP of Engineering"
+    - "Director of Engineering"
+    - "Head of Platform"
+    - "Head of Infrastructure"
+    - "CTO"
+  target_seniorities: ["director", "vp", "c_level"]
+  min_score: 60
+
+pipeline:
+  dry_run: false                 # If true, only cached responses are used
+  max_companies: 200             # Cap discovery output
+  max_people_per_company: 3
+  concurrency:
+    github: 5
+    apollo: 3
+    pdl: 3
+    proxycurl: 2
+    google_search: 3
+
+rate_limits:                     # Requests per minute per client
+  github: 60
+  apollo: 100
+  pdl: 100
+  proxycurl: 60
+  google_search: 100
+  anthropic: 50
+
+retry:
+  max_attempts: 5
+  initial_wait_seconds: 1
+  max_wait_seconds: 30
+
+cache:
+  path: ".leadgen_cache.sqlite"
+  # Time-to-live per source in hours. 0 = never expire.
+  ttl_hours:
+    github: 168                  # 1 week
+    apollo: 720                  # 30 days
+    pdl: 720
+    proxycurl: 720
+    google_search: 168
+    anthropic: 0                 # LLM scores are deterministic per prompt
+
+scoring:
+  model: "claude-sonnet-4-5"
+  max_tokens: 1024
+  temperature: 0.0
+  weights:
+    firmographic: 0.35
+    technographic: 0.25
+    qualitative_llm: 0.40
+
+export:
+  csv_path: "leads.csv"
+  google_sheets_enabled: false
+  google_sheets_worksheet: "Leads"
+
+logging:
+  level: "INFO"
+  json: false
