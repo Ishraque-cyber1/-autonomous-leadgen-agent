@@ -1,3 +1,8 @@
+# Leadgen local state
+.leadgen_cache.sqlite
+.leadgen_cache.sqlite-*
+leads.csv
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
